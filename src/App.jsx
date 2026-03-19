@@ -5,15 +5,22 @@ import heroImg from './assets/hero.png'
 import './App.css'
 import Card from './Card/Card.jsx'
 import Button from './Button.jsx'
+import UserGreetings from './UserGreetings.jsx'
+import ProductList from './ProductList.jsx'
 
 function App() {
+  const weapons = [
+        {id: 1, name: 'Night\'s Edge', damage: 100}, 
+        {id: 4, name: 'Meowmere', damage: 300},
+        {id: 3, name: 'Sniper Rifle', damage: 200},
+        {id: 2, name: 'Terra Prisma', damage: 150} 
+    ]
+    const armor = []
   return(
       <>
-      <Card name="Ben" desc="Why did the chicken cross the road?"/>
-      <Card name="Ja" desc="To get to the other side."/>
-      <Card name="Min" desc="Because you didn't fuckin cook it."/>
-      <Card />
-      <Button />
+      {armor.length > 0 && <ProductList products={armor} category='Armor' />}
+      <UserGreetings username='Alejandro' isLoggedIn={true}></UserGreetings>
+      <ProductList products={weapons} category='Weapons'></ProductList>
       </>
   )
 }
